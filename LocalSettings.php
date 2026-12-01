@@ -103,6 +103,7 @@ $wgWBRepoSettings['tmpEnableMulLanguageCode'] = true;
 $wgWBRepoSettings['tmpEnableMobileEditingUIBetaFeature'] = true;
 $wgWBRepoSettings['tmpMobileEditingUI'] = true;
 $wgWBRepoSettings['tmpEnableScopedTypeaheadSearch'] = true;
+$wgWBRepoSettings['tmpFederatedItemsExperimentalEnabled'] = true;
 $wgWBClientSettings['repoDatabase'] = $repoDatabase;
 $wgWBClientSettings['injectRecentChanges'] = true;
 $entitySources = [

@@ -5,7 +5,10 @@ set -e
 
 cd ..
 
-curl -L 'https://gitlab.wikimedia.org/api/v4/projects/16/packages/generic/mwcli/v0.32.0/mw_v0.32.0_linux_amd64' > /usr/local/bin/mw
+curl --user-agent 'github.com:mariushoch/testwikifarm CI' -L \
+	"https://gitlab.wikimedia.org/repos/releng/cli/-/releases/v0.37.0/downloads/binaries/mw_v0.37.0_linux_amd64" \
+> /usr/local/bin/mw
+
 chmod +x /usr/local/bin/mw
 
 git clone --depth 1 https://github.com/wikimedia/mediawiki.git /srv/mediawiki

@@ -16,6 +16,15 @@ export MEDIAWIKI_USER=Admin
 export MEDIAWIKI_PASSWORD=mwddpassword
 ```
 
+## Slowness due to "slow DNS"
+If DNS is very slow, this might be due to [LLMNR](https://en.wikipedia.org/wiki/Link-Local_Multicast_Name_Resolution). To simply (non-permanently) disable it for all NICs:
+
+```lang=shell
+for nic in $(grep -oP '(?<= |^)[a-zA-Z0-9]+(?=:)' /proc/net/dev | grep -v '^lo$'); do resolvectl llmnr "$nic" off; done
+```
+
+Then re-start the dns-proxy-server container `mw docker mediawiki stop; mw docker mediawiki start`.
+
 # Activating Xdebug
 For web requests set the `XDEBUG_SESSION_START=some_session_name` `GET` parameter [(further info)](https://xdebug.org/docs/step_debug#manual-init).
 
